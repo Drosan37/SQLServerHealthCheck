@@ -2,6 +2,7 @@
 SELECT 
 	sd.name AS 'DatabaseName'
 	, CASE compatibility_level
+		WHEN 160 THEN 'SQL Server 2022'
 		WHEN 150 THEN 'SQL Server 2019'
 		WHEN 140 THEN 'SQL Server 2017'
 		WHEN 130 THEN 'SQL Server 2016'
@@ -22,7 +23,7 @@ SELECT
 		WHEN 0 THEN 'AutoUpdate Disabled'
 		WHEN 1 THEN 'AutoUpdate Enabled'
 	END AS StatisticsAutoUpdate
-	, sl.name AS LoginName
+	, sl.name AS OwnerLoginName
 	, 'USE [' + sd.name + ']; EXEC sp_changedbowner ''sa'';' AS CmdName
 FROM sys.databases sd
 LEFT JOIN sys.syslogins sl
